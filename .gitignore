@@ -1,0 +1,38 @@
+# операционные логи - не в репозиторий (правило дома: логи вне гита)
+log/
+*.log
+# python-мусор
+__pycache__/
+*.pyc
+# временные выгрузки прогонов (результаты живут в D:\AI\log\ollama_checks)
+out*.txt
+progress.log
+*_progress.log
+
+# 🔴 БАЗА ДАННЫХ — В GIT НЕ ИДЁТ (правило дома CORE\CULTURE_files.md: «мою базу данных не нужно на гитхаб!»)
+# db содержит пути, имена и параметры — это личные данные владельца.
+BD_AGENT_SETTINGS/db/
+*.db
+*.db-journal
+*.db.bak*
+*.bak
+*.bak-*
+*.corrupt_*
+
+# Бэкапы и версии — вне гита (артефакты работы)
+backup/
+*/db/backup/
+*/db/versions/
+
+# Рабочая свалка и временное
+tmp/
+pult_api/in/
+pult_api/out/
+*/runs/
+checks/runs/
+checks/agentic/log/
+checks/agentic/sandbox/
+
+# Личное состояние пульта (персональные пути)
+checks/runs/stand_gui_state.json
+stand_gui_state.json

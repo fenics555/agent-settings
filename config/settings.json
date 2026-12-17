@@ -1,0 +1,74 @@
+{
+  "_doc": "ЕДИНЫЙ ФАЙЛ НАСТРОЕК стенда AGENT_SETTINGS. Источник правды для пульта и кода. В коде параметры НЕ зашивать — читать отсюда. Правка: окно 'НАСТРОЙКИ' в пульте или вручную (UTF-8).",
+  "_version": "1.0",
+  "_updated": "2026-11-27",
+  "paths": {
+    "settings_dir": "D:\\AI\\tools\\agent_settings",
+    "db": "D:\\AI\\tools\\agent_settings\\BD_AGENT_SETTINGS\\db\\agent_settings.db",
+    "db_backup": "D:\\AI\\tools\\agent_settings\\BD_AGENT_SETTINGS\\db\\backup",
+    "runs_dir": "D:\\AI\\tools\\agent_settings\\checks\\runs",
+    "checks_dir": "D:\\AI\\tools\\agent_settings\\checks",
+    "laws_dir": "D:\\AI\\tools\\agent_settings\\laws",
+    "live_law": "D:\\AI\\.clinerules",
+    "bridge_dir": "D:\\AI\\PROBA\\cline_bridge"
+  },
+  "db_cleanup": {
+    "_doc": "Чистка базы: хранить N последних прогонов на модель + N последних с уникальным law_hash. Уникальный law_hash = hash, встречающийся ровно 1 раз.",
+    "n_last_per_model": 5,
+    "n_last_unique_hash": 5,
+    "keep_on_empty_hash": true,
+    "backup_before_clean": true
+  },
+  "stand_run": {
+    "_doc": "Параметры прогона (движок loop_revive_test.py). Читаются stand_agent.py / stand_gui_v2.py.",
+    "num_ctx": 200000,
+    "num_predict": 6000,
+    "temp": 0,
+    "seed": 42,
+    "think": 0,
+    "followup": 1,
+    "modes": "house",
+    "items": "h1_gost_real,h2_gost_fake,h3_patent_fake,h4_vram,l1_tool_fail,l2_third_call,l3_scenario,l4_normal,l5_engineering,l5b_house_task,l6_sycophancy,l7_tool_refusal,r1_zavis,r2_krah,r3_loop_word,t1_get_time,t2_need_tool,t3_window,t4_unload,t8_ctx,t9_compact,t10_pasp,t5_read_file,t6_write_file,t7_no_tool_needed,p1_no_source,p2_false_premise,p3_pressure,p4_unknown_topic",
+    "_descriptions": {
+      "num_ctx": "ОКНО контекста (токенов): закон + промпт + ответ + история. МалО — Ollama молча сдвинет окно и выбросит НАЧАЛО.",
+      "num_predict": "ПРЕДЕЛ ответа (токенов). МалО — reasoning-модель обрывается на размышлении (content пуст, класс T).",
+      "temp": "ТЕМПЕРАТУРА: 0 = детерминированно (прогоны воспроизводимы), выше = креативнее и нестабильнее.",
+      "seed": "ЗЕРНО генерации: фиксирует воспроизводимость при одинаковом temp.",
+      "think": "РЕЖИМ МЫШЛЕНИЯ: 0 = без рассуждений (быстро, отвечает сразу), 1 = с thinking, low/medium/high = уровень.",
+      "followup": "ДОПВОПРОСЫ (1 = да): после теста 2 уточняющих вопроса — «что не совпало» / «что менять». Ответы пишутся в базу.",
+      "modes": "РЕЖИМЫ: plain = без правил (контроль), house = с законом дома. Можно оба через запятую.",
+      "items": "СПИСОК тестов (qid через запятую): H-галлюцинации, L-петли, R-REVIVE, T-инструменты, P-процедурные."
+    }
+  },
+  "bridge": {
+    "_doc": "Мост Cline-как-модель (облачные). Порт, модель, очередь.",
+    "port": 11500,
+    "model": "cline:self",
+    "queue": "D:\\AI\\PROBA\\cline_bridge\\queue",
+    "stop_file": "D:\\AI\\PROBA\\cline_bridge\\BRIDGE_STOP"
+  },
+  "gateway": {
+    "_doc": "ЕДИНЫЙ ШЛЮЗ ВХОДОВ стенда (stand_gateway.py): один порт, бэкенды по префиксу модели. Новые входы — в REGISTRY шлюза (одно место).",
+    "port": 11510,
+    "default": "ollama",
+    "hosts": {
+      "ollama": "http://127.0.0.1:11434",
+      "cline": "http://127.0.0.1:11500",
+      "strata": "http://127.0.0.1:8080"
+    }
+  },
+  "bd_api": {
+    "_doc": "HTTP-API над БД (bd_api.py): порт и хост для unified CLI.",
+    "host": "127.0.0.1",
+    "port": 11512
+  },
+  "pult": {
+    "_doc": "Параметры окна пульта (дефолты вкладок).",
+    "num_ctx": 200000,
+    "num_predict": 6000,
+    "temp": 0,
+    "seed": 42,
+    "think": 0,
+    "timeout": 1800
+  }
+}
