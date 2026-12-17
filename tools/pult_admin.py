@@ -19,7 +19,6 @@
 import argparse
 import json
 import os
-import socket
 import subprocess
 import sys
 import urllib.error
@@ -148,15 +147,6 @@ def cmd_bridge(args):
     return 0
 
 
-def _port_ok(host, port, timeout=2):
-    """Проверить, что TCP-порт открыт."""
-    try:
-        with socket.create_connection((host, port), timeout=timeout):
-            return True
-    except OSError:
-        return False
-
-
 def _loop_watch_status():
     """Проверить, жив ли сторож петель loop_watch.py."""
     try:
@@ -170,11 +160,13 @@ def _loop_watch_status():
 
 
 def cmd_health(args):
+    # Шлюз = llm_router (порт 11510): опрашивает провайдеров (ollama/strata),
+    # ответ может занимать >5 с -> отдельный увеличенный таймаут.
     health = {
         "ollama": _json_get("http://127.0.0.1:11434/api/tags", timeout=3),
-        "gateway": _json_get(GATEWAY_URL + "/gateway/status"),
+        "gateway": _json_get(GATEWAY_URL + "/gateway/status", timeout=20),
         "bridge": _json_get(BRIDGE_URL + "/api/tags", timeout=3),
-        "db": _json_get(BD_API_URL + "/health"),
+        "db": _json_get(BD_API_URL + "/health", timeout=5),
         "loop_watch": _loop_watch_status(),
     }
     print(json.dumps(health, ensure_ascii=False, indent=2))

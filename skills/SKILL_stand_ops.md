@@ -360,6 +360,15 @@ cmd /c start "" cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File <т�
 - Команды: `config get|set` (settings.json с валидацией JSON), `db counts|doctor|backup`, `gateway status|select`, `bridge status`, `health`.
 - `health` проверяет все порты: Ollama 11434, шлюз 11510, мост 11500, БД (через bd_api), сторож петель (loop_watch).
 
+### 7г. 🔴 ШЛЮЗ 11510 (17.12.2026)
+- **Рабочий шлюз = `D:\AI\tools\llm_router`** (программа №20 по `AGENTS.md`): `/gateway/status` отдаёт `"program": "llm_router"`, `/v1/models` — модели с префиксами `ollama:`/`strata:`/`aitunnel:`.
+- **Старый механизм — требует правки:** `checks\stand_gateway.py` дублирует функцию шлюза; при живом `llm_router` порт 11510 занять не может (конфликт, процесс стартует и молча не слушает). Запускать `stand_gateway.py` только если `llm_router` выключен. Цель — свести стенд к `llm_router`, `stand_gateway.py` вывести.
+
+### 7д. Расположение стенда (17.12.2026)
+- Корень: **`D:\AI\tools\agent_settings`** (перенесён из `D:\AI\AGENT_SETTINGS`).
+- Свой git-репозиторий (не часть `tools/creo-agent`), БД/бэкапы/логи — в `.gitignore` (правило дома: БД не в GitHub).
+- Внутренние скиллы стенда живут здесь же: `agent_settings\skills\`.
+
 ### 7в. Старые механизмы (требуют правки)
 - `stand_agent.py` — **Старый механизм — требует правки**: не читает `settings.json` (дефолты в коде), а не из единого источника настроек.
 - `stand_gui_v2.py` — **Старый механизм — требует правки**: `_load_cfg_async`/`self.cfg` (`$CFG`) ещё не свёсен к `settings.json` (п. 5 §17.4).

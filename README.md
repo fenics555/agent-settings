@@ -146,6 +146,14 @@ $CFG.AgenticDir   # D:\AI\tools\agent_settings\checks\agentic
 
 ### 🔀 ЕДИНЫЙ ШЛЮЗ ВХОДОВ (01.12.2026)
 
+> 🔴 **Старый механизм — требует правки (17.12.2026):** порт 11510 теперь занимает **штатный шлюз дома
+> `D:\AI\tools\llm_router`** (программа №20, по `AGENTS.md`). Он уже отдаёт `/gateway/status`
+> (`"program": "llm_router"`) и `/v1/models` с префиксами `ollama:`/`strata:`/`aitunnel:`, то есть
+> функцию единого входа выполняет он. `stand_gateway.py` **дублирует** его и при живом `llm_router`
+> порт занять не может. Правильное решение — **свести стенд к `llm_router`** (одно место правды),
+> `stand_gateway.py` вывести из эксплуатации. До этого этапа `stand_gateway.py` не запускать,
+> если `llm_router` уже слушает 11510 (`Get-NetTCPConnection -LocalPort 11510`).
+
 `D:\AI\tools\agent_settings\checks\stand_gateway.py` — **один управляемый порт** для всех входов стенда.
 Движок всегда ходит в шлюз (`OLLAMA_HOST=127.0.0.1:11510`), а шлюз по префиксу модели выбирает
 бэкенд: `strata:*` → Strata serve (`/v1`, 8080), `cline:*` → мост Cline (11500), без префикса →
