@@ -12,7 +12,7 @@ rem
 rem Каждая модель: t3_tool_ignored.py <модель> -> t3_<безопасное_имя>.txt
 rem Сводка: t3_summary.txt
 rem ==============================================================================
-set LOGDIR=D:\AI\log\ollama_checks
+set LOGDIR=D:\AI\tmp\log\ollama_checks
 set PY=D:\AI\tools\agent_settings\checks\t3_tool_ignored.py
 
 if not "%~1"=="" goto custom

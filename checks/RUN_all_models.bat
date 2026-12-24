@@ -5,7 +5,7 @@ rem Это были три самые медленные модели (38,4 ми
 rem Ожидание: ~17 минут вместо 55 (быстрый канал ядра — около 6 минут).
 rem Параметры РОВНО как в базовой линии: ctx=8192, predict=260, seed=42, think=0, checkers=ck4.
 rem nomic-embed-text исключён — эмбеддинг, не чат.
-set CHECKS_OUT=D:\AI\log\ollama_checks
+set CHECKS_OUT=D:\AI\tmp\log\ollama_checks
 set LR_NUM_CTX=8192
 set LR_NUM_PREDICT=260
 set LR_SEED=42

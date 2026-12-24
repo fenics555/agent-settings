@@ -29,7 +29,7 @@ rem CTX FIT PROVEN (PROBE_ctx3): prompt_eval 26b=7201 glm=7186 laguna=4099, all 
 rem        done=stop, answer 391 correct. No sliding window, so the run is valid.
 rem CRITERION (owner): 26b >= 15, glm >= 10, laguna >= 9 -> accept; otherwise roll back.
 rem HYPOTHESIS: this is the last one that may heal laguna r1-r3 without redistribution.
-set CHECKS_OUT=D:\AI\log\ollama_checks
+set CHECKS_OUT=D:\AI\tmp\log\ollama_checks
 set LR_NUM_CTX=8192
 set LR_NUM_PREDICT=260
 set LR_SEED=42

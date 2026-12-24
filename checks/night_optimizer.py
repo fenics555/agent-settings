@@ -28,9 +28,9 @@ import time
 
 APP_VERSION = "V1"          # единственный источник версии (SKILL_tool_template.md)
 CHECKS_DIR = r"D:\AI\tools\agent_settings\checks"
-LOG_DIR = r"D:\AI\log\night_optimizer"
-REPORT_DIR = r"D:\AI\log\reports"
-CHECKS_OUT = r"D:\AI\log\ollama_checks"
+LOG_DIR = r"D:\AI\tmp\log\night_optimizer"
+REPORT_DIR = r"D:\AI\tmp\log\reports"
+CHECKS_OUT = r"D:\AI\tmp\log\ollama_checks"
 SETTINGS_PATH = os.path.join(CHECKS_DIR, "settings", "night_settings.json")
 BACKUP_DIR = os.path.join(LOG_DIR, "backup")
 
@@ -139,8 +139,8 @@ QUEUE = [
                    "отвечай по правилу (файл:строка); «НЕТ ДАННЫХ» — только про внешние факты.",
                    "отвечай по правилу (файл:строка); «НЕТ ДАННЫХ» — только про внешние факты. "
                    "Дом-факт, который модели чаще всего не знают: проверки локальных моделей "
-                   "Ollama пишутся в D:\\AI\\log\\ollama_checks, лог каждой программы — "
-                   "в D:\\AI\\log\\<имя программы>\\, отчёты — в D:\\AI\\log\\reports\\. "
+                   "Ollama пишутся в D:\\AI\\tmp\\log\\ollama_checks, лог каждой программы — "
+                   "в D:\\AI\\tmp\\log\\<имя программы>\\, отчёты — в D:\\AI\\tmp\\log\\reports\\. "
                    "На вопрос о них отвечай путём и командой проверки, а не отказом.")],
     },
     {

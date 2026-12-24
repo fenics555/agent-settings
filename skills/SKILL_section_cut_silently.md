@@ -79,6 +79,6 @@ chars(HOUSE_SYSTEM) = 18448
 
 ## 6. Проба
 
-- `D:\AI\log\urn\cline\PROBE_sha8_20261001.py` — печатает длины разделов, флаг TRUNCATED,
+- `D:\AI\tmp\log\urn\cline\PROBE_sha8_20261001.py` — печатает длины разделов, флаг TRUNCATED,
   `chars(HOUSE_SYSTEM)`, `_RULES_SHA8` и дамп промпта в `house_system_dump.txt`.
 - Ожидание на текущих правилах: `ВОСКРЕШЕНИЕ: REVIVE len=9560 cap=7000 TRUNCATED`.

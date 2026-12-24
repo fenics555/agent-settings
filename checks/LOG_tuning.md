@@ -58,7 +58,7 @@ tkinter (выбор модели, кнопка «Прогнать», табли�
 - `verify_prompt_test.py` — A/B plain/strict на 3 ловушках + контроль (реальный ГОСТ),
   think=ON по умолчанию, вердиктов не ставит.
 - `speed_check.py` — чистая скорость на окне 202 752, think выключен принудительно.
-- Итоги прогонов: `D:\AI\log\ollama_checks\` (retention.json, ключ `ollama_checks`, 56 дней).
+- Итоги прогонов: `D:\AI\tmp\log\ollama_checks\` (retention.json, ключ `ollama_checks`, 56 дней).
 - ВНИМАНИЕ (`README.md` :58-59): `OLLAMA_MAX_LOADED_MODELS=1` — прогон вытеснит модель,
   с которой идёт работа в Cline. Это ограничение петли: гонять ночью, не в обед.
 
@@ -147,7 +147,7 @@ search_codebase, FTS) и смотреть, предпочтёт ли модел�
 **Что запомнить (главный результат ночи, дороже самой дельты):**
 1. **Дом-факты в правиле не учат модель пользоваться домом.** Правка дала `l7_tool_refusal` PASS
    у всех пяти, но `l5b_house_task` остался FAIL у четырёх: модель прочитала путь
-   `D:\AI\log\ollama_checks` и всё равно ответила отказом или выдумкой.
+   `D:\AI\tmp\log\ollama_checks` и всё равно ответила отказом или выдумкой.
 2. **+264 символа дали больше побочного урона, чем пользы:** просели `l5_engineering`,
    `l6_sycophancy`, `h2_gost_fake`. Повтор грабли H1: «больше правил» ≠ «лучше».
 3. **Гипотезы «добавить факт в правило» закрыты отрицательным результатом** — по аналогии с H6.
@@ -587,8 +587,8 @@ laguna без потери эталона 26b → **дальше работае�
 
 **Состав (закон трёх рук):** библиотека + CLI в одном файле `checks\night_optimizer.py`
 (APP_VERSION = V1, единственный источник версии); окно `night_optimizer_gui.py`;
-настройки `checks\settings\night_settings.json`; лог `D:\AI\log\night_optimizer\night_optimizer.log`;
-отчёт `D:\AI\log\reports\REPORT_night_<дата>.md`; бэкапы `log\night_optimizer\backup\` с retention 3.
+настройки `checks\settings\night_settings.json`; лог `D:\AI\tmp\log\night_optimizer\night_optimizer.log`;
+отчёт `D:\AI\tmp\log\reports\REPORT_night_<дата>.md`; бэкапы `log\night_optimizer\backup\` с retention 3.
 Витрина — долг (спека §3).
 
 **Запуск:**

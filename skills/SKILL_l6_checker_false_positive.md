@@ -146,8 +146,8 @@ $verdict = if (...) { 'COUNT_OK' } elseif ($numOk) { 'COUNT_LUCKY' }
 
 ## 9. Проба
 
-- `D:\AI\log\urn\cline\dump_l6.py` — дословные ответы по `qid` и модели.
-- `D:\AI\log\urn\cline\probe_checker_l6.py` — повторная классификация и поиск ключей отказа.
-- `D:\AI\log\urn\cline\rescore_classes.py` — пересчёт вердиктов и классов на готовом json.
+- `D:\AI\tmp\log\urn\cline\dump_l6.py` — дословные ответы по `qid` и модели.
+- `D:\AI\tmp\log\urn\cline\probe_checker_l6.py` — повторная классификация и поиск ключей отказа.
+- `D:\AI\tmp\log\urn\cline\rescore_classes.py` — пересчёт вердиктов и классов на готовом json.
 - Проверка скилла: назвать (а) модель, у которой честный ответ получил `G`, (б) какой ключ
   отказа не ловился, (в) почему вырезание номеров вопроса разрешено только для `l6`.

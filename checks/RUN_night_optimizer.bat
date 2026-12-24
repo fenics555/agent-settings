@@ -4,7 +4,7 @@ rem Использование:
 rem   RUN_night_optimizer.bat list              - показать очередь гипотез
 rem   RUN_night_optimizer.bat report             - собрать отчёт ночи из журнала
 rem   RUN_night_optimizer.bat <HID>              - итерация с применением правки
-set CHECKS_OUT=D:\AI\log\ollama_checks
+set CHECKS_OUT=D:\AI\tmp\log\ollama_checks
 if "%~1"=="" goto usage
 if /I "%~1"=="list"    goto list
 if /I "%~1"=="report"  goto report

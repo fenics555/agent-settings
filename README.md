@@ -183,8 +183,8 @@ Ollama (11434). Формат переводится там, где отлича�
 Подробно — `skills\SKILL_stand_ops.md` §6д.
 
 
-Вывод прогонов: `D:\AI\log\ollama_checks\` (срок хранения 56 дней, ключ добавлен в `retention.json`),
-сводные отчёты — в `D:\AI\log\reports\`. Подробности и как читать результаты — `checks\README.md`.
+Вывод прогонов: `D:\AI\tmp\log\ollama_checks\` (срок хранения 56 дней, ключ добавлен в `retention.json`),
+сводные отчёты — в `D:\AI\tmp\log\reports\`. Подробности и как читать результаты — `checks\README.md`.
 
 Внимание: `OLLAMA_MAX_LOADED_MODELS=1`, поэтому любая проверка загружает модель и **вытесняет**
 ту, с которой вы работаете. Запускать, когда работа не идёт.
@@ -234,7 +234,7 @@ Select-String -Path "$env:LOCALAPPDATA\Ollama\server.log" -Pattern 'offloaded|sp
 **Замер модели = два инструмента:**
 - `tools\agent\bench_telemetry.ps1` — скорость (load / read t/s / gen t/s), `think`, `Native JSON`, детект `num_ctx`;
 - `checks\loop_revive_test.py` — батарея 15 заданий (5 «дом» + 10 «plain»), `LR_TEMP=0` (температура фиксирована!),
-  отчёт в `D:\AI\log\ollama_checks\loop_revive_*.md`.
+  отчёт в `D:\AI\tmp\log\ollama_checks\loop_revive_*.md`.
 
 Шортлист с числами и правилами — `skills\SKILL_models_stack.md`, раздел **«ШОРТЛИСТ И ЗАМЕРЫ 24.11.2026»**.
 Грабли по закачке/выбору моделей — `ГРАБЛИ\ГРАБЛИ.md` (разделы «скачал модель — а она не та», «3.8 ≠ новая

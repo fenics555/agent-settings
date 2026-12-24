@@ -373,7 +373,7 @@ laguna на `h1` после запрета «не выдумывай прове�
 2. Зеркало `repo\.clinerules` синхронизировано, хеши мастер/зеркало совпали: `24DE568C…`.
 3. `checks\RUN_p18_probe.bat` — лаунчер одной изолированной пробы (3 модели, ck4, seed 42).
 4. Health check стенда пройден: `rules ok: 18525 символов, ~4631 токенов, все пункты на месте`.
-5. Проба запущена детачем 22:31:31, PID 20980; результат — `D:\AI\log\ollama_checks\p18_probe_done.txt`
+5. Проба запущена детачем 22:31:31, PID 20980; результат — `D:\AI\tmp\log\ollama_checks\p18_probe_done.txt`
    плюс свежий `results_*.json`.
 
 **Критерий приёмки этой правки:** 26b остаётся 15/15 (главное — нет регресса `l6[G]`),
@@ -1315,8 +1315,8 @@ seed=42` (19,5 минуты). Источник `results_20261002_091902_ck4.json
 ## 8.2 ПРОГОН ЗАВЕРШЁН: ВСЕ 12 МОДЕЛЕЙ (02.10.2026, 07:39)
 
 Маяк: `FINISHED 02.10.2026 7:39:17,31 all-12-models checkers=ck4 think=0 ctx=8192
-predict=260 seed=42` · лог `D:\AI\log\ollama_checks\allm.log` (180/180 предметов house) ·
-таблица `D:\AI\log\ollama_checks\results_20261002_064128_ck4_TABLE.md`.
+predict=260 seed=42` · лог `D:\AI\tmp\log\ollama_checks\allm.log` (180/180 предметов house) ·
+таблица `D:\AI\tmp\log\ollama_checks\results_20261002_064128_ck4_TABLE.md`.
 
 | модель | house | plain | токенов ответа | t/s | время, с | к базе 15/10/9 |
 |---|---|---|---|---|---|---|

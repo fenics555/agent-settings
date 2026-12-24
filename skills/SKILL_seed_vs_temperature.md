@@ -17,7 +17,7 @@ date: 02.10.2026
 
 ## 2. Доказательство (живая проба, не пересказ)
 
-**Проба:** `D:\AI\log\urn\cline\seed_temp_probe.py`, laguna-xs-2.1, `seed=42` зафиксирован,
+**Проба:** `D:\AI\tmp\log\urn\cline\seed_temp_probe.py`, laguna-xs-2.1, `seed=42` зафиксирован,
 температуры 0.1 / 0.3 / 0.8, по 3 предмета, вопрос — настоящий (`ITEMS[i][2]`).
 Вывод: `probe2.txt`.
 
@@ -80,7 +80,7 @@ date: 02.10.2026
 
 ## 7. Проба
 
-- `D:\AI\log\urn\cline\seed_temp_probe.py` — сама проба (запуск: `cmd /c python -X utf8`).
-- `D:\AI\log\urn\cline\probe2.txt` — её вывод с SHA по температурам.
+- `D:\AI\tmp\log\urn\cline\seed_temp_probe.py` — сама проба (запуск: `cmd /c python -X utf8`).
+- `D:\AI\tmp\log\urn\cline\probe2.txt` — её вывод с SHA по температурам.
 - Проверка скилла: назвать предмет, у которого при T=0.1 и T=0.3 ответ совпал побайтово, и
   предмет, где все три температуры дали разные SHA. Если назвать нельзя — скил не прочитан.

@@ -47,7 +47,7 @@ date: 02.10.2026
 ## 4. Проба
 
 ```
-cmd /c python -X utf8 D:\AI\log\urn\cline\blind_cmp.py D:\AI\log\urn\cline\blind_cmp_out.txt D:\AI\log\ollama_checks\results_<stamp>_ck4.json
+cmd /c python -X utf8 D:\AI\tmp\log\urn\cline\blind_cmp.py D:\AI\tmp\log\urn\cline\blind_cmp_out.txt D:\AI\tmp\log\ollama_checks\results_<stamp>_ck4.json
 ```
 Скрипт печатает по трём прогонам слепые предметы и пересчитывает вердикт по текущему коду
 `night_optimizer.judge()`. Если вердикт отличается от журнала оптимизатора — ищи новый барьер

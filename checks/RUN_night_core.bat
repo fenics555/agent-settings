@@ -3,7 +3,7 @@ rem БЫСТРЫЙ КАНАЛ: ядро из 5 моделей (~6 минут) �
 rem База 9 моделей объявлена официально 02.10.2026 (слово владельца).
 rem Тяжёлые модели (17-25 ГБ) вынесены с диска: они уходили на CPU и давали 69 % времени.
 rem Параметры строго базовой линии: ctx=8192, predict=260, seed=42, think=0, checkers=ck4.
-set CHECKS_OUT=D:\AI\log\ollama_checks
+set CHECKS_OUT=D:\AI\tmp\log\ollama_checks
 set LR_NUM_CTX=8192
 set LR_NUM_PREDICT=260
 set LR_SEED=42

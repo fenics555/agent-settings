@@ -181,7 +181,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File run_tests.ps1 -Probes 1,2,3,
 | `RUN_l5_probe.bat` | проба трёх правок содержания 22:05 (ОТКАТ — оставлена как воспроизводимый пример) |
 | `RUN_p18_probe.bat` | **АРХИВ** — проваленная гипотеза H1 и устаревшая база 15/10/9. Не запускать для приёмки (см. строку выше в таблице). |
 
-Вывод прогонов идёт в дом-лог: `D:\AI\log\ollama_checks\` (см. `retention.json`, ключ `ollama_checks` = 56 дней).
+Вывод прогонов идёт в дом-лог: `D:\AI\tmp\log\ollama_checks\` (см. `retention.json`, ключ `ollama_checks` = 56 дней).
 
 ## Как запускать
 
@@ -193,9 +193,9 @@ RUN_speed_check.bat gemma4:26b
 RUN_all_checks.bat
 ```
 
-Вывод: `D:\AI\log\ollama_checks\` (файлы `report_<дата>.md`, `results_<дата>.json`,
+Вывод: `D:\AI\tmp\log\ollama_checks\` (файлы `report_<дата>.md`, `results_<дата>.json`,
 `verify_<дата>.md`, `speed_<дата>.json`, `progress.log`). Сводный отчёт по задаче — в
-`D:\AI\log\reports\`. Каталог вывода можно переопределить переменной `CHECKS_OUT`.
+`D:\AI\tmp\log\reports\`. Каталог вывода можно переопределить переменной `CHECKS_OUT`.
 
 Настройки прогона — переменные окружения: `TEST_NUM_CTX`, `TEST_NUM_PREDICT`, `TEST_SEED`,
 `TEST_THINK`; для A/B — `VP_NUM_CTX`, `VP_NUM_PREDICT`, `VP_SEED`; для скорости — `SPEED_NUM_CTX`,
@@ -315,8 +315,8 @@ H4 → **18 472**, H5 → **18 736** при bloat-пороге 22 137; health ch
 Очередь готова к ночи: H2 → H3 → H4 → H5, у каждой задан якорь. R0 принят, H1 закрыт провалом,
 H6 — тема закрыта, H7 выполнена.
 
-Лог: `D:\AI\log\night_optimizer\night_optimizer.log` · настройки: `checks\settings\night_settings.json` ·
-отчёт: `D:\AI\log\reports\REPORT_night_<дата>.md` · бэкапы: `log\night_optimizer\backup\` (retention 3).
+Лог: `D:\AI\tmp\log\night_optimizer\night_optimizer.log` · настройки: `checks\settings\night_settings.json` ·
+отчёт: `D:\AI\tmp\log\reports\REPORT_night_<дата>.md` · бэкапы: `log\night_optimizer\backup\` (retention 3).
 Очередь: R0 принят, H1 закрыт провалом, H6 тема закрыта, **H2–H5 ждут якоря от ноги** (правка
 не задана — оптимизатор честно отдаёт `SKIP`, а не ноль).
 
@@ -441,7 +441,7 @@ glm 11 → 10, но с вылеченным `r1_zavis`: впервые полн�
 
 ## Что уже измерено (29–30.09.2026)
 
-- Полный прогон всех 8 моделей: `D:\AI\log\ollama_checks\archive_20260929_30\report_20260929_234108.md`,
+- Полный прогон всех 8 моделей: `D:\AI\tmp\log\ollama_checks\archive_20260929_30\report_20260929_234108.md`,
   `report_20260929_234341.md` (свод в `REPORT_ollama_settings_cline_2026-09-29.md`, раздел 9).
 - A/B промпт-правила: `verify_20260930_061728.md` (gemma4:26b, gemma4:12b), `verify_20260930_062220.md` (gpt-oss:20b).
   Итог: правило убирает выдумки у всех трёх моделей, но у модели со слабым знанием предмета

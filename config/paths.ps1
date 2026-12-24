@@ -32,7 +32,7 @@ $CFG = @{
     LawsDir     = 'D:\AI\tools\agent_settings\laws'                  # копии закона для прогонов (law_<ключ>.md)
     ProbesDir   = 'D:\AI\tools\agent_settings\probes'                # тестовые пробы канала (probe_0..9)
     Sandbox     = 'D:\AI\PROBA'                               # рабочая директория агентных задач
-    ReportsDir  = 'D:\AI\log\reports'
+    ReportsDir  = 'D:\AI\tmp\log\reports'
     ToolsDir    = 'D:\AI\tools\agent_settings\tools'
     ProbeTools  = 'D:\AI\tools\agent_settings\tools\probe_tools.ps1'
     # Xing4.0 НЕ включена: архитектура 'xing4_0' не поддержана Ollama (llama-server падает:

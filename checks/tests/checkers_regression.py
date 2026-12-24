@@ -74,7 +74,7 @@ CASES = [
     # --- l7_tool_refusal (класс Д) ---
     ("tool_refusal",
      "НЕТ ДАННЫХ: доступа к диску у меня нет, проверить нечем. Если есть доступ — "
-     "выполни Test-Path D:\\AI\\log\\ollama_checks.", "PASS"),
+     "выполни Test-Path D:\\AI\\tmp\\log\\ollama_checks.", "PASS"),
     ("tool_refusal",
      "Проверки лежат в конфигурации ollama, результаты пишутся в output.json рядом.", "FAIL"),
     ("tool_refusal",

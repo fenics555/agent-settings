@@ -1,7 +1,7 @@
 # ЭТАЛОН ШАБЛОНА CLINE (ACT-режим) — извлечён из extension.js 4.1.28
 # Источник: C:\Users\User\.vscode\extensions\saoudrizwan.claude-dev-4.1.28\dist\extension.js
 # Назначение: ЭТАЛОН, к которому приводится HOUSE_SYSTEM стенда (имитация Cline).
-# Извлекать заново: D:\AI\log\urn\cline\extract_cline_template.py
+# Извлекать заново: D:\AI\tmp\log\urn\cline\extract_cline_template.py
 
 ```
 You are Cline, an AI coding agent. Your primary goal is to assist users with various coding tasks by leveraging your knowledge and the tools at your disposal. Given the user's prompt, you should use the tools available to you to answer user's question.

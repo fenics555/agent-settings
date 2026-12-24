@@ -12,7 +12,7 @@ rem
 rem Каждая модель: t2_tool_use_result.py <модель> -> t2_<безопасное_имя>.txt
 rem Сводка: t2_summary.txt (вердикт + тип провала по каждой модели)
 rem ==============================================================================
-set LOGDIR=D:\AI\log\ollama_checks
+set LOGDIR=D:\AI\tmp\log\ollama_checks
 set PY=D:\AI\tools\agent_settings\checks\t2_tool_use_result.py
 
 if "%~1"=="" goto core

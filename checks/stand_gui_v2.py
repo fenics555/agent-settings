@@ -90,7 +90,7 @@ from tkinter.scrolledtext import ScrolledText
 ROOT_DIR = r'D:\AI\tools\agent_settings'
 CHECKS_DIR = os.path.join(ROOT_DIR, 'checks')
 RUNS_DIR = os.path.join(CHECKS_DIR, 'runs')
-EXTERNAL_OUT = r'D:\AI\log\ollama_checks'
+EXTERNAL_OUT = r'D:\AI\tmp\log\ollama_checks'
 SCRIPT = os.path.join(CHECKS_DIR, 'loop_revive_test.py')
 NIGHT = os.path.join(CHECKS_DIR, 'night_optimizer.py')
 PATHS_PS1 = os.path.join(ROOT_DIR, 'config', 'paths.ps1')
