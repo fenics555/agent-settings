@@ -20,7 +20,6 @@ import datetime
 import hashlib
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -612,8 +611,6 @@ def write_report(tag=None):
              "",
              "| # | гипотеза | правка | 26b | glm | laguna | вердикт | решение |",
              "|---|---|---|---|---|---|---|---|"]
-    short = {"gemma4:26b": "26b", "glm-4.7-flash:q4_K_M": "glm",
-             "laguna-xs-2.1:latest": "laguna"}
     for n, r in enumerate(runs, 1):
         t = r.get("table", {})
         def cell(model):
