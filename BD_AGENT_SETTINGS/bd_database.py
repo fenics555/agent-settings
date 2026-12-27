@@ -54,8 +54,8 @@ def connect_safe(p=None, timeout=30, retries=5):
             con = sqlite3.connect(p, timeout=timeout)
             try:
                 con.execute("PRAGMA journal_mode=DELETE").fetchone()
-            except sqlite3.Error:
-                pass
+            except sqlite3.Error as exc:
+                print("bd_database ERROR PRAGMA journal_mode: %s" % exc, file=sys.stderr, flush=True)
             return con
         except sqlite3.OperationalError as e:
             last_err = e
@@ -115,8 +115,8 @@ def _add_missing_columns(con):
             have = [r[1] for r in con.execute("PRAGMA table_info(%s)" % table).fetchall()]
             if col not in have:
                 con.execute("ALTER TABLE %s ADD COLUMN %s %s" % (table, col, typ))
-        except sqlite3.Error:
-            pass
+        except sqlite3.Error as exc:
+            print("bd_database ERROR ALTER TABLE %s.%s: %s" % (table, col, exc), file=sys.stderr, flush=True)
 
 
 # ════════════════════════════════════════════════════════════════════════════════

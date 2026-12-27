@@ -87,6 +87,15 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from tkinter.scrolledtext import ScrolledText
 
+_WERRS = 0
+
+
+def _warn(line):
+    global _WERRS
+    if _WERRS == 0:
+        _WERRS = 1
+        print("stand_gui_v2 ERROR %s" % line, file=sys.stderr, flush=True)
+
 ROOT_DIR = r'D:\AI\tools\agent_settings'
 CHECKS_DIR = os.path.join(ROOT_DIR, 'checks')
 RUNS_DIR = os.path.join(CHECKS_DIR, 'runs')
@@ -1914,8 +1923,8 @@ class MegaPult(tk.Tk):
             with open(md, 'w', encoding='utf-8') as fh:
                 fh.write(txt)
             self._sys_log('[БД] сохранено: %s\n' % md, 'ok')
-        except Exception:
-            pass
+        except Exception as exc:
+            _warn('ОТЧЁТ_КАЧЕСТВА запись: %s' % exc)
 
     def _db_quality_last(self):
         import sqlite3
@@ -2577,8 +2586,8 @@ class MegaPult(tk.Tk):
         try:
             with open(os.path.join(dout, '_api_start.log'), 'a', encoding='utf-8') as fh:
                 fh.write('start din=%s dout=%s\n' % (din, dout))
-        except Exception:
-            pass
+        except Exception as exc:
+            _warn('_api_start.log запись: %s' % exc)
         import threading
         self._api_stop = False
         threading.Thread(target=self._api_loop, daemon=True).start()
@@ -2592,15 +2601,15 @@ class MegaPult(tk.Tk):
                 try:
                     with open(os.path.join(dout, '_api_loop.log'), 'a', encoding='utf-8') as fh:
                         fh.write('%s tick ok\n' % time.strftime('%H:%M:%S'))
-                except Exception:
-                    pass
+                except Exception as exc:
+                    _warn('_api_loop.log tick запись: %s' % exc)
             except Exception as exc:  # noqa: BLE001
                 try:
                     with open(os.path.join(dout, '_api_loop.log'), 'a', encoding='utf-8') as fh:
                         fh.write('%s ERR %s: %s\n' % (time.strftime('%H:%M:%S'),
                                                       type(exc).__name__, exc))
-                except Exception:
-                    pass
+                except Exception as exc2:
+                    _warn('_api_loop.log ERR запись: %s' % exc2)
             time.sleep(1.5)
 
     def _api_poll_once(self):
@@ -2636,8 +2645,8 @@ class MegaPult(tk.Tk):
         try:
             with open(os.path.join(dout, name), 'w', encoding='utf-8') as fh:
                 json.dump(res, fh, ensure_ascii=False, indent=2)
-        except Exception:
-            pass
+        except Exception as exc:
+            _warn('api_out ответ %s запись: %s' % (name, exc))
         act = res.get('cmd')
         self._sys_log('[API] %s -> %s\n' % (act, 'OK' if res.get('ok') else res.get('error')),
                       'warn' if not res.get('ok') else 'gui')
@@ -4087,8 +4096,8 @@ class MegaPult(tk.Tk):
             os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
             with open(STATE_FILE, 'w', encoding='utf-8') as fh:
                 json.dump(p, fh, ensure_ascii=False, indent=2)
-        except Exception:
-            pass
+        except Exception as exc:
+            _warn('STATE_FILE запись: %s' % exc)
 
     # ------------------------------ сервис ----------------------------------
     def _set_status(self, text):

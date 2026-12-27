@@ -31,6 +31,7 @@ VRAM, POST /api/runtime/load (до 300 с), затем BelowNormal (strata_low_p
 import datetime
 import json
 import os
+import sys
 import tempfile
 import threading
 import time
@@ -111,8 +112,8 @@ def out(line):
     try:
         with open(OUT_LOG, "a", encoding="utf-8") as fh:
             fh.write(s + "\n")
-    except OSError:
-        pass
+    except OSError as exc:
+        print("stand_gateway ERROR out.log запись: %s" % exc, file=sys.stderr, flush=True)
     try:
         print(s, flush=True)
     except Exception:  # noqa: BLE001
@@ -123,8 +124,8 @@ def err(line):
     try:
         with open(ERR_LOG, "a", encoding="utf-8") as fh:
             fh.write("[%s] %s\n" % (_now(), line))
-    except OSError:
-        pass
+    except OSError as exc:
+        print("stand_gateway ERROR err.log запись: %s" % exc, file=sys.stderr, flush=True)
 
 
 def _req(url, body=None, timeout=None, headers=None):
